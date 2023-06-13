@@ -1,0 +1,107 @@
+---
+title: "Outline"
+author: "Vanessa Mahan"
+date: "2023-06-13"
+output: html_document
+---
+## Abstract
+
+Concise summary of the research objectives, methods, key findings, and implications
+Limited to around 250 words
+
+## Introduction
+
+A. Background and context
+- Overview of coastal and estuarine environments
+- Significance of understanding material transport and tidal non-linearities
+B. Research objective
+- Investigating the impact of tidal non-linearities on material transport using field observations
+C. Research gap and novelty
+- Highlighting the need for studying the specific location and research tasks
+D. Research questions
+- Explicitly stating the questions addressed by the study
+E. Hypotheses
+- Clear articulation of the expected outcomes
+
+## Literature Review
+
+Comprehensive review of relevant literature following the structure provided:
+A. Tidal Non-linearities
+1. Definition and characteristics
+2. Theoretical background and models
+3. Previous studies on the impact of tidal non-linearities on material transport
+
+B. Acoustic Doppler Current Profilers (ADCPs)
+1. Principles and working mechanisms
+2. Applications in studying tidal dynamics and material transport
+3. Previous research on quantifying barotropic overtides and overtides in current velocities using ADCPs
+
+C. Turbidity and Suspended Sediment Concentrations
+1. Relationship between turbidity and suspended sediment concentrations
+2. Methods for calibrating turbidity measurements to suspended sediment concentrations
+3. Previous research on calibrating acoustic backscatter from ADCPs to suspended sediment concentrations
+
+D. Wavelet Analysis
+1. Introduction to wavelet analysis and its applications in environmental sciences
+2. Wavelet-based techniques for analyzing tidal and subtidal flows
+3. Previous studies employing wavelet analysis to study the contributions of M4 oscillations to subtidal flows and material transport
+
+E. Material Transport and its Impacts
+1. Processes and mechanisms involved in material transport in tidal environments
+2. Implications and consequences of material transport on coastal ecosystems
+3. Previous research on the impact of material transport on coastal areas
+
+Emphasize recent studies published in Coasts and Estuaries journal, if applicable
+Properly citing and referencing previous work
+
+## Study Area and Methods
+
+A. Description of the study area
+- Geographic location, physical characteristics, and relevance to the research objectives
+B. Data collection
+1. Deployment of Acoustic Doppler Current Profilers (ADCPs)
+2. Collection of turbidity measurements and water samples
+C. Data analysis
+- Wavelet analysis techniques used to understand the contribution of M4 oscillations
+- Calibration of turbidity measurements to suspended sediment concentrations
+
+## Results
+
+A. Quantification of barotropic overtides and overtides in current velocities
+B. Calibration of turbidity measurements to suspended sediment concentrations
+C. Analysis of M4 oscillations' contribution to subtidal flows and material transport during wet and dry seasons
+D. Supporting data, figures, and statistical analyses
+
+## Discussion
+
+A. Interpretation of results
+- Linking results to research objectives and addressing research questions
+B. Comparison with previous studies
+- Discussing similarities, differences, and potential explanations
+C. Implications and significance of findings
+- Highlighting the contribution to the understanding of tidal non-linearities and material transport
+D. Limitations and uncertainties
+- Addressing limitations of the study and potential sources of error
+E. Future research directions
+- Identifying areas for further investigation and potential follow-up studies
+
+## Conclusion
+
+Summary of the research objectives, key findings, and their implications
+Reiteration of the importance of the study in the context of Coasts and Estuaries research
+
+## Acknowledgments
+
+Acknowledging individuals, organizations, or funding agencies that supported the research
+
+## References
+
+Accurate and properly formatted citations of all references cited in the paper
+
+## Tables and Figures
+
+Including tables and figures with appropriate captions and numbering
+
+## Supplementary Material (if applicable)
+
+Additional data, figures, or analyses that support the main findings

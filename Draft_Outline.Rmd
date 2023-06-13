@@ -14,6 +14,13 @@ Limited to around 250 words
 A. Background and context
 - Overview of coastal and estuarine environments
 - Significance of understanding material transport and tidal non-linearities
+Material Transport and its Impacts
+1. Processes and mechanisms involved in material transport in tidal environments
+2. Implications and consequences of material transport on coastal ecosystems
+3. Previous research on the impact of material transport on coastal areas
+
+Emphasize recent studies published in Coasts and Estuaries journal, if applicable
+Properly citing and referencing previous work
 B. Research objective
 - Investigating the impact of tidal non-linearities on material transport using field observations
 C. Research gap and novelty
@@ -46,13 +53,11 @@ D. Wavelet Analysis
 2. Wavelet-based techniques for analyzing tidal and subtidal flows
 3. Previous studies employing wavelet analysis to study the contributions of M4 oscillations to subtidal flows and material transport
 
-E. Material Transport and its Impacts
-1. Processes and mechanisms involved in material transport in tidal environments
-2. Implications and consequences of material transport on coastal ecosystems
-3. Previous research on the impact of material transport on coastal areas
+E. Barotropic Overtides:
 
-Emphasize recent studies published in Coasts and Estuaries journal, if applicable
-Properly citing and referencing previous work
+-Definition and characteristics of barotropic overtides.
+-Theoretical understanding and mathematical modeling of barotropic overtides.
+-Previous studies investigating the influence of barotropic overtides on material transport.
 
 ## Study Area and Methods
 

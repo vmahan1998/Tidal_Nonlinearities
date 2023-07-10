@@ -1,0 +1,60 @@
+---
+title: "Calibration Procedure for ADCP Data"
+author: "Vanessa Mahan"
+date: "July 10, 2023"
+output: word_document
+---
+
+## Sampling Design
+
+- Deploy ADCPs on each side of the estuary inlet to capture water flow and material transport.
+- Position ADCPs to cover the full water column depth range of interest.
+- Coordinate ADCP deployment with the tidal cycle to capture different stages of the tide.
+- Ensure synchronized sampling between the two ADCPs.
+
+## Sampling Frequency
+
+- Sample during each ADCP deployment at the selected tidal stages (e.g., near high tide and low tide).
+- Aim for a balanced sampling approach, including both flood and ebb periods.
+- 2-3 samples at each ADCP site for 3-4 depth bins (goal 10 sampling events) (Lateral transect?)
+
+## Sampling Techniques
+
+- Deploy Niskin bottles at desired depths to collect water samples.
+- Coordinate Niskin bottle closures with the ADCP sampling times to ensure synchronized sampling.
+- Transfer collected water samples to suitable containers for laboratory analysis.
+
+## Analysis Procedure
+
+- Analyze water samples collected from Niskin bottles in the laboratory for suspended sediment concentrations using established sediment analysis methods, such as gravimetric analysis.
+- Record the sediment concentration values obtained from the laboratory analysis.
+
+## Calibration Procedure
+
+1. Data Collection:
+   - Collect ADCP backscatter data and corresponding water velocity data during the sampling periods.
+   - Ensure synchronized data collection between the two ADCPs.
+
+2. Comparison and Curve Fitting:
+   - Plot the ADCP backscatter data against the corresponding sediment concentration values obtained from the Niskin bottle samples.
+   - Use statistical techniques, such as regression analysis, to fit a curve to the data points.
+   - Assess the curve's goodness of fit and statistical significance.
+
+3. Calibration Equation:
+   - Derive a calibration equation from the fitted curve, relating ADCP backscatter signal intensity to suspended sediment concentrations.
+   - Document the calibration equation, including any coefficients or constants.
+
+## Calibration Equation
+
+The calibration equation can be represented as:
+
+\[ C = a + b \cdot B \]
+
+where:
+- \( C \) represents the suspended sediment concentration (mg/L).
+- \( B \) represents the ADCP backscatter signal intensity.
+- \( a \) and \( b \) are the coefficients obtained from the curve fitting process.
+
+The calibration equation allows estimation of suspended sediment concentrations from ADCP backscatter signal intensities.
+
+Please note that this calibration procedure serves as a starting point and may require adjustments based on specific research needs and data analysis techniques.

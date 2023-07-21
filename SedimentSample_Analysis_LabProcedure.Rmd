@@ -1,0 +1,75 @@
+---
+title: "Sediment Sampling Analysis Procedure"
+author: "Vanessa Mahan"
+date: "2023-07-21"
+output: html_document
+---
+# Laboratory Analysis of Suspended Sediment Concentrations and Grain Size from Water Samples
+
+**Objective:** The goal of this analysis is to determine suspended sediment concentrations and grain size distribution in water samples using membrane filter apparatus and aluminum cups.
+
+**Materials:**
+1. Pre-washed filters in a desiccator
+2. Aluminum cups with identification numbers
+3. Tweezers
+4. Scale
+5. Membrane filter apparatus
+6. Vacuum flask
+7. Filter funnels
+8. Clamps
+9. Graduated cylinder (500ml)
+10. Deionized water bottle
+11. Sediment sieves with various mesh sizes
+12. Sediment drying oven
+
+
+**Field Collection Materials**
+1. Sample Containers
+2. Labels and Permanent Markers
+3. Gloves
+4. Hydrochloric Acid (preservative for sample)
+5. Nisken Bottle
+6. Sampling Depth Measuring Tool
+7. Ice cooler for samples?
+
+**Field Sampling Procedure:**
+The goal for this sampling procedure is to take field samples of suspended sediment concentrations with the purpose of calibration the optical backscatter for the ADCPs. In order to successfully calibrate the backscatter, numerous samples have to be taken at the same time throughout the deployment of the ADCPs. 
+
+Sampling every other week in the morning or late afternoon will allow for the collection of suspended sediment concentrations with minimal diurnal effects in the tide. This would allow for 12 planned sampling events throughout the deployment. 
+
+During these sampling events, three samples at each depth bin for the ADCPs are taken at the location of the ADCPs. This will create a vertical transect profile of the water column showing the suspended sediment concentrations.
+
+**Lab Procedure:**
+
+1. **Preparing Filters:**
+   - Remove one tray of pre-washed filters from the desiccator.
+   - Using tweezers, remove a filter from the aluminum cup and place it on the scale. Record its initial mass as W1, along with the cup number.
+   - Mark the cup number on the aluminum cup over a piece of paper for indentation.
+   - Place the filter back into the aluminum cup and repeat the process for all filters in the tray.
+
+2. **Filtering Water Samples:**
+   - Set up the membrane filter apparatus into the vacuum flask.
+   - Take a water sample and shake it vigorously.
+   - Transfer the water sample into a 500ml graduated cylinder and record the volume.
+   - Turn on the vacuum valve and slowly pour the water sample from the graduated cylinder into the filter funnel.
+   - Rinse the graduated cylinder and the filter funnel with deionized water to ensure all of the sample passes through the filter.
+   - Turn off the vacuum valve and remove the filter funnel.
+
+3. **Post-Filtering:**
+   - Using tweezers, pick up the filter from the membrane filter apparatus and place it back into its designated aluminum cup.
+   - Dispose of the water sample.
+   - Once one tray is filled with all complete samples, place the tray into the oven and leave overnight.
+
+4. **Determining Suspended Sediment Concentrations:**
+   - After overnight in the oven, remove the tray from the oven and place it in the desiccator to cool.
+   - Remove one cup from the tray and repeat the massing process outlined in steps 2 and 3. Record this mass as W2.
+
+5. **Grain Size Analysis:**
+   - Take each dried sediment sample from the aluminum cups and transfer them to individual labeled containers.
+   - Use sediment sieves with various mesh sizes to sieve the dried sediment samples.
+   - Weigh the retained sediment on each sieve to determine the mass of sediment within different grain size fractions.
+   - Calculate the percentage of sediment within each grain size fraction.
+   - Prepare grain size distribution curves based on the percentages of sediment within different grain size fractions for each water sample.
+
+**Conclusion:**
+This adapted lab procedure allows the determination of suspended sediment concentrations and grain size distribution in water samples using the membrane filter apparatus and aluminum cups. The results will provide valuable insights into sediment dynamics and its potential impact on the aquatic environment in the studied location.

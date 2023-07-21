@@ -29,6 +29,15 @@ output: word_document
 - Analyze water samples collected from Niskin bottles in the laboratory for suspended sediment concentrations using established sediment analysis methods, such as gravimetric analysis.
 - Record the sediment concentration values obtained from the laboratory analysis.
 
+## Analysis Materials List
+- Membrane Filter Apparatus
+- Filter Funnel
+- Vacuum Flask and Tube
+- Clamp
+- Aluminum Cup
+- Filter
+- Tray
+
 ## Calibration Procedure
 
 1. Data Collection:

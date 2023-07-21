@@ -1,36 +1,38 @@
 ---
-title: "Sediment Sampling Analysis Procedure"
+title: "Laboratory Analysis of Suspended Sediment Concentrations and Grain Size from Water Samples"
 author: "Vanessa Mahan"
 date: "2023-07-21"
-output: html_document
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
 ---
-# Laboratory Analysis of Suspended Sediment Concentrations and Grain Size from Water Samples
-
 **Objective:** The goal of this analysis is to determine suspended sediment concentrations and grain size distribution in water samples using membrane filter apparatus and aluminum cups.
 
 **Materials:**
-1. Pre-washed filters in a desiccator
-2. Aluminum cups with identification numbers
-3. Tweezers
-4. Scale
-5. Membrane filter apparatus
-6. Vacuum flask
-7. Filter funnels
-8. Clamps
-9. Graduated cylinder (500ml)
-10. Deionized water bottle
-11. Sediment sieves with various mesh sizes
-12. Sediment drying oven
+
+- Pre-washed filters in a desiccator
+- Aluminum cups with identification numbers
+- Tweezers
+- Scale
+- Membrane filter apparatus
+- Vacuum flask
+- Filter funnels
+- Clamps
+- Graduated cylinder (500ml)
+- Deionized water bottle
+- Sediment sieves with various mesh sizes
+- Sediment drying oven
 
 
 **Field Collection Materials**
-1. Sample Containers
-2. Labels and Permanent Markers
-3. Gloves
-4. Hydrochloric Acid (preservative for sample)
-5. Nisken Bottle
-6. Sampling Depth Measuring Tool
-7. Ice cooler for samples?
+- Sample Containers
+- Labels and Permanent Markers
+- Gloves
+- Hydrochloric Acid (preservative for sample)
+- Nisken Bottle
+- Sampling Depth Measuring Tool
+- Ice cooler for samples?
 
 **Field Sampling Procedure:**
 The goal for this sampling procedure is to take field samples of suspended sediment concentrations with the purpose of calibration the optical backscatter for the ADCPs. In order to successfully calibrate the backscatter, numerous samples have to be taken at the same time throughout the deployment of the ADCPs. 

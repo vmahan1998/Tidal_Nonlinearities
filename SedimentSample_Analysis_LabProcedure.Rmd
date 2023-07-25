@@ -3,9 +3,9 @@ title: "Laboratory Analysis of Suspended Sediment Concentrations and Grain Size 
 author: "Vanessa Mahan"
 date: "2023-07-21"
 output:
-  word_document: default
-  html_document: default
   pdf_document: default
+  html_document: default
+  word_document: default
 ---
 **Objective:** The goal of this analysis is to determine suspended sediment concentrations and grain size distribution in water samples using membrane filter apparatus and aluminum cups.
 
@@ -25,7 +25,8 @@ output:
 - Sediment drying oven
 
 
-**Field Collection Materials**
+**Field Collection Materials:**
+
 - Sample Containers
 - Labels and Permanent Markers
 - Gloves

@@ -1,43 +1,34 @@
-# Install and load the "wavelets" package
-install.packages("waveslim")
-#library(wavelets)
-library(waveslim)
+# Load the readxl package
+library(readxl)
+library(tidyverse)
 
-# Generate example data
-#x <- rnorm(100)
-x <- read.csv("/Users/RDEL1VMM/Documents/PhD Project Scoping/Tidal_Nonlinearities/Practice_WLdata.csv")
 
-# Extract the water level column from the data (assuming it's named "water_level")
-water_level <- as.matrix(x$Verified..ft.)
+# Replace "file_path.xlsx" with the actual path to your Excel file
+WL_data_ft <- read_excel("Bangor_WaterLevel_June23-July23.xlsx")
 
-n <- length(water_level)
-n_pow2 <- 2^ceiling(log2(n))
+# View the first few rows of the data
+head(WL_data)
 
-# Pad the data with zeros
-padded_data <- c(water_level, rep(0, n_pow2 - n))
+# Save the data from excel_data to a CSV file
+write.csv(WL_data_ft, file = "Bangor_WL_ft.csv", row.names = FALSE)
 
-# Perform wavelet analysis
-ywd <- wd(padded_data, filter.number = 1, family = "DaubExPhase")
-summary(ywd)
+# Read the CSV file into a data frame
+WL_data_csv <- read.csv("Bangor_WL_ft.csv")
 
-# Plot the wavelet power spectrum
-plot(ywd)
+  
+Meters <- WL_data_csv$Feet * 0.3048 #convert feet to meters
 
-# Extract the wavelet coefficients
-wavelet_coefs <- coef(ywd)
+Date.Time <- WL_data_csv$Date.Time
 
-# Perform inverse discrete wavelet transform (ICWT) to reconstruct the signal
-#reconstructed_signal <- wavelets:: (ywd)
-# Set the parameters for the wavelet transform
-filter.number <- 1
-family <- "DaubExPhase"
+WL_data_m <- data.frame(Date.Time, Meters)
 
-# Reconstruct the wave signal
-reconstructed_signal <- wavelets::idwt(ywd)
+# Assuming the time column is named "Time" and in a format like "YYYY-MM-DD HH:MM:SS"
+WL_data_m$Date.Time <- as.POSIXct(WL_data_m$Date.Time, format = "%Y-%m-%d %H:%M:%S")
 
-# Plot the reconstructed signal
-#plot(reconstructed_signal, type = "l", main = "Reconstructed Signal")
-# Plot the original signal and the reconstructed signal
-plot(water_level, type = "l", col = "blue", main = "Original Signal")
-lines(reconstructed_signal, col = "red")
-legend("topleft", legend = c("Original Signal", "Reconstructed Signal"), col = c("blue", "red"), lty = 1)
+write.csv(WL_data_m, file = "Bangor_WL_m.csv", row.names = FALSE)
+
+WL_data_m.mat <- as.matrix(WL_data_m)
+
+file_path
+
+write.table(WL_data_m.mat, file = file_path, sep = "\t", row.names = FALSE, col.names = FALSE)

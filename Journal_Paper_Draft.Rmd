@@ -1,0 +1,55 @@
+---
+title: "Unraveling Tidal Non-Linearities: Implications for Material Transport from
+  Field Observations in Bangor"
+author: "Vanessa Mahan"
+date: "2023-07-26"
+output: html_document
+---
+I. Introduction
+A. Background and context
+B. Importance of studying tidal non-linearities on material transport
+C. Objectives of the research
+
+II. Study Area and Data Collection
+A. Description of the study area near Bangor
+B. Deployment of Acoustic Doppler Current Profilers (ADCPs)
+C. Data collection during the dry and wet seasons
+D. Measurement of barotropic overtides and current velocities
+
+III. Calibration of Turbidity Measurements
+A. Acoustic backscatter and its relation to suspended sediment concentrations
+B. Water sample collection and calibration process
+C. Validation of backscatter measurements from ADCPs
+
+IV. Wavelet Analysis of M4 Oscillations
+A. Understanding M4 oscillations and their significance
+B. Application of wavelet analysis to subtidal flows and material transport
+C. Comparing wet and dry season contributions of M4 oscillations
+
+V. Results and Findings
+A. Quantification of tidal non-linearities on material transport
+B. Influence of barotropic overtides on current velocities
+C. Impacts of M4 oscillations on subtidal flows
+D. Seasonal variations in material transport
+
+VI. Discussion
+A. Interpretation of the results in the context of existing literature
+B. Implications of tidal non-linearities on coastal processes and ecosystems
+C. Limitations and uncertainties in the study
+D. Future research directions
+
+VII. Conclusion
+A. Summary of the key findings
+B. Importance of the study's contributions to the field
+C. Significance for coastal management and environmental conservation
+
+VIII. Acknowledgments
+A. Recognition of funding sources and support
+B. Appreciation to collaborators and data contributors
+
+IX. References
+A. Citations for relevant literature and data sources
+
+X. Appendix (if applicable)
+A. Supplementary figures and tables
+B. Detailed methodologies and data processing techniques

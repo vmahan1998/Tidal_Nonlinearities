@@ -6,15 +6,41 @@ date: "2023-07-26"
 output: html_document
 ---
 I. Introduction
+
 A. Background and context
+
+An estuary is a coastal area where freshwater from rivers and streams meets and mixes with saltwater from the ocean. It is a dynamic and ecologically diverse environment characterized by fluctuating water levels due to tidal influences. Estuaries serve as critical transitional zones between land and sea, facilitating the exchange of nutrients, sediments, and organisms (citation). Estuaries are greatly influenced by tidal processes, including tidal non-linearities, which play a vital role in shaping sediment transport and distribution within these unique ecosystems.
+
+The rhythmic rise and fall of tides, known as tidal behavior, is underpinned by harmonic constituents. Tides are composed of various harmonic constituents, each representing a specific tidal frequency and amplitude. These harmonics can be classified into different tidal constituents, such as the dominant semi-diurnal (twice-daily) components M2 and S2, the diurnal (once-daily) components K1 and O1, and others with lower amplitudes (Valle-Levinson, 2022). 
+
+Tidal non-linearities refer to the deviations from the simple sinusoidal behavior of tidal patterns that are typically characterized by regular, predictable, and harmonic oscillations. In a perfectly linear tidal system, tidal waves would exhibit a strictly sinusoidal pattern, with a constant period and amplitude. Non-linear interactions arise when the dominant tidal constituents in barotropic tides interact non-linearly with each other and with other tidal components, resulting in variations from the expected linear behavior (citation). 
+
+Non-linear tidal interactions are a year-round phenomenon, regardless of seasonal shifts. However, environmental variables, including discharge, atmospheric conditions, and Earth's axial orientation, can orchestrate localized tidal patterns and drive fluctuations in the amplitudes and phases of individual tidal constituents. Understanding non-linear tidal interactions in estuary environments is essential for predicting sediment transport patterns.
+
 B. Importance of studying tidal non-linearities on material transport
+
+These interactions can lead to the emergence of overtides, as well as other complexities in tidal patterns. Overtides are higher-order harmonics that emerge from the nonlinear interactions of primary tidal constituents, resulting in additional tidal components with frequencies that are the sum or difference of the original constituents. The complex interactions introduced by overtides can lead to variability in material transport over short time scales by influencing sediment resuspension, deposition, and distribution, shaping the estuary landscape and impacting sediment dynamics, nutrient transport, pollutant dispersion, as well as the overall health of aquatic ecosystems.
+
 C. Objectives of the research
+
+In this study, we aim to investigate the impact of tidal non-linearities on material transport in estuarine environments using field observations. To achieve this objective, we will deploy two Acoustic Doppler Current Profilers (ADCPs) near Bangor over 30 days during both the dry and wet seasons. These ADCPs will allow us to quantify barotropic overtides and overtides in current velocities, shedding light on the complex interactions among tidal constituents. Additionally, we will calibrate measurements of turbidity obtained from acoustic backscatter with suspended sediment concentrations using water samples, enabling us to understand how sediment transport is influenced by tidal non-linearities. Employing Wavelet analysis, we will investigate how the oscillations, particularly the M4 overtides, contribute to subtidal flows and material transport dynamics during different seasons. By delving into these research tasks, we seek to enhance our understanding of the intricate relationships between tidal non-linearities and sediment transport, thereby contributing valuable insights to estuarine ecosystem management and coastal resilience.
 
 II. Study Area and Data Collection
 A. Description of the study area near Bangor
+- geographic location
+- short background on tidal conditions in area (non-linearities)
+- why site was selected (sediment relation?)
+
 B. Deployment of Acoustic Doppler Current Profilers (ADCPs)
-C. Data collection during the dry and wet seasons
-D. Measurement of barotropic overtides and current velocities
+
+Acoustic Doppler Current Profilers (ADCPs) were utilized as a fundamental tool to ascertain water movement speed and direction across varying depths. Concurrently, CTD profilers were employed to measure key parameters including conductivity, temperature, and depth. The research deployment involved the simultaneous positioning of two mooring ADCPs and CTD sensors along the Penobscot River in Bangor, Maine, spanning the period from August 14th, 2023 to November 10th, 2023. ADCP 1 was stationed upstream at a depth of -5 meters, while ADCP 2 occupied a downstream location at -10 meters. CTD 1 was placed upstream of ADCP 1, CTD 2 was positioned between ADCP 1 and ADCP 2, and CTD 3 found its place downstream of ADCP 2.
+
+C. Measurement of barotropic overtides and current velocities
+
+The primary objective of the ADCP measurements revolved around quantifying both barotropic overtides and overtides within current velocities. This pursuit aimed to unravel the intricate interplay among various tidal constituents. Moreover, the ADCPs served a pivotal role in calibrating turbidity measurements through acoustic backscatter. This innovative approach, linking turbidity data with suspended sediment concentrations, provided invaluable insights into the dynamics of material movement within estuarine settings. The convergence of ADCP current velocity measurements and acoustic backscatter analyses emerged as a cornerstone in examining the influence of tidal non-linearities on sediment dynamics. This comprehensive exploration offers indispensable insights crucial for the management of estuarine ecosystems and the fortification of coastal resilience.
+
+D. Data collection during the dry and wet seasons
+
 
 III. Calibration of Turbidity Measurements
 A. Acoustic backscatter and its relation to suspended sediment concentrations

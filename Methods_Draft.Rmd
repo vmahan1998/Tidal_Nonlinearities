@@ -1,0 +1,48 @@
+---
+title: "Methods"
+author: "Vanessa Mahan"
+date: "2023-08-02"
+output: html_document
+---
+In order to understand how non-linearities in the tide affect material transport in the water column, an extensive experiment was set up:
+
+## Methods
+
+### Study Area
+
+### Instrumentation
+- ADCP
+- CTD
+- Eureka Probe
+- Nisken Bottle
+
+### Sampling Design
+Two mooring ADCPs will be deployed from August 14th, 2023 - November 10th, 2023 simultaneously with CTD sensors along the Penobscot River in Bangor, Maine. ADCP 1 is deployed upstream of ADCP 2 where they sit at depths of -5 meters and -10 meters respectively. CTD 1 is deployed upstream of ADCP 1. CTD 2 is deployed between ADCP 1 and ADCP 2. CTD 3 is deployed downstream of ADCP 2.
+
+Throughout the deployment, the ADCPs will be collecting data on water velocities and acoustic backscatter while the CTD sensors collect data on salinity, temperature, and depth. During the deployment of these sensors, field sampling will also be taking place to collect suspended sediments and optical backscatter measurements in order to calibrate the acoustic backscatter data from the ADCP.
+
+### Sampling Schedule
+A harmonic analysis was ran using the T-Tide in MATLab to understand the diurnal effects in study area to determine sampling time. Harmonic analysis showed that the diurnal tide effects are significant in the study area during the time of deployment and because of this, sampling times were chosen around the rising and falling tide phase of the diurnal high tide. Sampling around these time will allow us to capture the diurnal effects on the tide and suspended sediment in the Penobscot River estuary. 
+
+- the objective of the sampling design is to accurately account for the dry and wet seasonal tide and sediment variations throughout the ADCP deployment from August 14th- November 9th.
+
+- September 6, 2023: Sample around diurnal high tide during the rising tide phase.
+- September 16, 2023: Sample around diurnal high tide during the falling tide phase.
+- September 26, 2023: Sample around diurnal high tide during the rising tide phase.
+- October 6, 2023: Sample around diurnal high tide during the falling tide phase.
+- October 16, 2023: Sample around diurnal high tide during the rising tide phase.
+- October 26, 2023: Sample around diurnal high tide during the falling tide phase.
+- November 1, 2023: Sample around diurnal high tide during the rising tide phase.
+- November 4, 2023: Sample around diurnal high tide during the falling tide phase.
+- November 6, 2023: Sample around diurnal high tide during the rising tide phase.
+- November 9, 2023: Final sample to capture conditions at the end of the deployment period.
+
+During each of these sampling events, suspended sediment samples will be collected using the nisken bottle, and optical backscatter measurements will be recorded using the eureka probe. Three samples will be taken at the surface, middle, and bottom of the water column for each location of the ADCPs for a total of nine samples at each location for each sampling event. This will create a vertical transect profile of the water column showing the suspended sediment concentrations.
+
+### Sample Analysis 
+The suspended sediment sample analysis procedure involves preparing pre-washed filters and recording their initial masses (W1) in labeled aluminum cups. Water samples were then filtered using a membrane filter apparatus connected to a vacuum flask, and the volume of each sample was recorded. After filtration, the trays with filters are dried at 100 degrees Celsius in an oven. Once dry, the filters' masses (W2) are recorded again, allowing the calculation of inorganic/organic suspended sediment concentrations by subtracting W1 from W2 for each sample.
+
+### Calibration of Backscatter Measurements
+
+
+## Results

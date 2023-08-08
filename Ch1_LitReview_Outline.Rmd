@@ -1,0 +1,53 @@
+---
+title: "Literature Review Outline"
+author: "Vanessa Mahan"
+date: "2023-08-03"
+output: html_document
+---
+1. Introduction
+
+Introduce the research objective: Investigating the impact of tidal non-linearities on material transport using field observations.
+Provide context on the significance of studying tidal non-linearities and their potential influence on sediment dynamics in estuarine environments.
+State the specific tasks involved in the study, including the use of ADCPs for current velocity measurements, calibration of turbidity measurements to suspended sediment concentrations, and the application of wavelet analysis to understand M4 oscillations and their contribution to subtidal flows and material transport during wet and dry seasons.
+
+2. Tidal Non-Linearities and Sediment Transport
+
+Review existing literature on tidal non-linearities and their impact on sediment transport in estuaries and coastal regions.
+Discuss studies that have examined the effects of overtides and barotropic overtides on current velocities and sediment dynamics.
+Highlight the importance of understanding tidal asymmetries in relation to sediment resuspension, settling, and transport.
+
+3. Acoustic Doppler Current Profilers (ADCPs) in Sediment Transport Studies
+
+Provide an overview of the use of ADCPs in sediment transport studies, emphasizing their ability to measure water velocities and acoustic backscatter for estimating suspended sediment concentrations.
+Discuss the advantages and limitations of using ADCPs for quantifying sediment transport processes.
+
+4. Calibration of Turbidity Measurements with Water Samples
+
+Explore existing literature on calibration methods for converting acoustic backscatter measurements (turbidity) to suspended sediment concentrations using water samples collected by Niskin bottles.
+Compare different calibration approaches and their applicability in estuarine environments with variable sediment characteristics.
+
+5. Wavelet Analysis in Subtidal Flows and Material Transport
+
+Describe the principles and applications of wavelet analysis in the study of subtidal flows and material transport.
+Discuss how wavelet analysis can reveal the contribution of M4 oscillations to sediment transport during wet and dry seasons.
+
+6. Previous Studies in the Penobscot River Estuary (or similar estuaries)
+
+Review relevant studies conducted in the Penobscot River Estuary or other estuarine systems with similar characteristics.
+Identify gaps in existing knowledge related to tidal non-linearities and sediment transport, and how your study addresses these gaps.
+
+7. Research Methods
+
+Provide a brief overview of the methods used in your study, including the deployment of ADCPs, calibration of turbidity measurements, and the application of wavelet analysis.
+Highlight the uniqueness and novelty of your approach.
+
+8. Potential Implications and Contributions
+
+Discuss the potential implications of your study's findings for understanding material transport processes in estuaries influenced by tidal non-linearities.
+Emphasize the significance of your research in advancing knowledge in the field of estuarine sediment dynamics and its relevance to broader environmental and management contexts.
+
+9. Conclusion
+
+Summarize the main findings from the literature review and how they align with your research objective and tasks.
+Highlight the importance of your study and potential contributions to the field of estuarine sediment transport and tidal non-linearities.
+Remember to include relevant citations throughout the literature review to support your statements and claims. The literature review should provide a comprehensive and well-structured understanding of existing knowledge, leading up to the rationale and significance of your research.

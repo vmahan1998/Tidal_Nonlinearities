@@ -7,7 +7,7 @@ output: word_document
 
 ## Sampling Design
 
-- Deploy ADCPs on each side of the estuary inlet to capture water flow and material transport.
+- Deploy ADCPs upstream and downstream to capture water flow and material transport.
 - Position ADCPs to cover the full water column depth range of interest.
 - Coordinate ADCP deployment with the tidal cycle to capture different stages of the tide.
 - Ensure synchronized sampling between the two ADCPs.
@@ -17,6 +17,17 @@ output: word_document
 - Sample during each ADCP deployment at the selected tidal stages (e.g., near high tide and low tide).
 - Aim for a balanced sampling approach, including both flood and ebb periods.
 - 2-3 samples at each ADCP site for 3-4 depth bins (goal 10 sampling events) (Lateral transect?)
+
+- September 6, 2023: Sample around diurnal high tide during the rising tide phase.
+- September 16, 2023: Sample around diurnal high tide during the falling tide phase.
+- September 26, 2023: Sample around diurnal high tide during the rising tide phase.
+- October 6, 2023: Sample around diurnal high tide during the falling tide phase.
+- October 16, 2023: Sample around diurnal high tide during the rising tide phase.
+- October 26, 2023: Sample around diurnal high tide during the falling tide phase.
+- November 1, 2023: Sample around diurnal high tide during the rising tide phase.
+- November 4, 2023: Sample around diurnal high tide during the falling tide phase.
+- November 6, 2023: Sample around diurnal high tide during the rising tide phase.
+- November 9, 2023: Final sample to capture conditions at the end of the deployment period.
 
 ## Sampling Techniques
 

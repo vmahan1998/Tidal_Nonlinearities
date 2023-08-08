@@ -1,18 +1,19 @@
 ---
 title: "Laboratory Analysis of Suspended Sediment Concentrations and Grain Size from Water Samples"
-author: "Vanessa Mahan"
-date: "2023-07-21"
+author: "Vanessa Mahan M.S., Dr. Neil, Fischer, Dr. Kimberly Huguenard"
+date: "2023-08-04"
 output:
   pdf_document: default
   html_document: default
   word_document: default
 ---
-**Objective:** The goal of this analysis is to determine suspended sediment concentrations and grain size distribution in water samples using membrane filter apparatus and aluminum cups.
+**Objective:** The goal of this analysis is to determine suspended sediment concentrations along with the organic/inorganic split of suspended sediment concentrations in water samples using membrane filter apparatus and aluminum cups.
 
 **Materials:**
 
-- Pre-washed filters in a desiccator
+- Filters
 - Aluminum cups with identification numbers
+- Aluminum Foil
 - Tweezers
 - Scale
 - Membrane filter apparatus
@@ -21,8 +22,8 @@ output:
 - Clamps
 - Graduated cylinder (500ml)
 - Deionized water bottle
-- Sediment sieves with various mesh sizes
 - Sediment drying oven
+- Heat protection gloves
 
 
 **Field Collection Materials:**
@@ -30,10 +31,11 @@ output:
 - Sample Containers
 - Labels and Permanent Markers
 - Gloves
-- Hydrochloric Acid (preservative for sample)
 - Nisken Bottle
 - Sampling Depth Measuring Tool
-- Ice cooler for samples?
+- Eureka Probe
+- Weight for Nisken Bottle
+- Weight for rope line
 
 **Field Sampling Procedure:**
 The goal for this sampling procedure is to take field samples of suspended sediment concentrations with the purpose of calibration the optical backscatter for the ADCPs. In order to successfully calibrate the backscatter, numerous samples have to be taken at the same time throughout the deployment of the ADCPs. 
@@ -45,34 +47,30 @@ During these sampling events, three samples at each depth bin for the ADCPs are 
 **Lab Procedure:**
 
 1. **Preparing Filters:**
+   - Prewash (with specific amount) and dry filters in the over at 550 degrees.
    - Remove one tray of pre-washed filters from the desiccator.
-   - Using tweezers, remove a filter from the aluminum cup and place it on the scale. Record its initial mass as W1, along with the cup number.
+   - Using tweezers, remove a filter from the aluminum cup and place it on the scale. Record      its initial mass as W1, along with the cup number. 
    - Mark the cup number on the aluminum cup over a piece of paper for indentation.
-   - Place the filter back into the aluminum cup and repeat the process for all filters in the tray.
+   - Place the filter back into the aluminum cup and repeat the process for each sample          being processed.
 
 2. **Filtering Water Samples:**
    - Set up the membrane filter apparatus into the vacuum flask.
    - Take a water sample and shake it vigorously.
-   - Transfer the water sample into a 500ml graduated cylinder and record the volume.
-   - Turn on the vacuum valve and slowly pour the water sample from the graduated cylinder into the filter funnel.
-   - Rinse the graduated cylinder and the filter funnel with deionized water to ensure all of the sample passes through the filter.
+   - Transfer the water sample into a 500ml graduated cylinder and record the volume.            Samples will be around 1.5 liters
+   - Turn on the vacuum valve and slowly pour the water sample from the graduated cylinder       into the filter funnel.
+   - Rinse the graduated cylinder and the filter funnel with deionized water to ensure all       of the sample passes through the filter.
    - Turn off the vacuum valve and remove the filter funnel.
 
-3. **Post-Filtering:**
-   - Using tweezers, pick up the filter from the membrane filter apparatus and place it back into its designated aluminum cup.
+3. **Determining Suspended Sediment Concentrations:**
+   - Using tweezers, pick up the filter from the membrane filter apparatus and place it back      into its designated aluminum cup.
    - Dispose of the water sample.
-   - Once one tray is filled with all complete samples, place the tray into the oven and leave overnight.
-
-4. **Determining Suspended Sediment Concentrations:**
-   - After overnight in the oven, remove the tray from the oven and place it in the desiccator to cool.
-   - Remove one cup from the tray and repeat the massing process outlined in steps 2 and 3. Record this mass as W2.
-
-5. **Grain Size Analysis:**
-   - Take each dried sediment sample from the aluminum cups and transfer them to individual labeled containers.
-   - Use sediment sieves with various mesh sizes to sieve the dried sediment samples.
-   - Weigh the retained sediment on each sieve to determine the mass of sediment within different grain size fractions.
-   - Calculate the percentage of sediment within each grain size fraction.
-   - Prepare grain size distribution curves based on the percentages of sediment within different grain size fractions for each water sample.
+   - Once one tray is filled with all complete samples, place the tray into the oven and dry      at 100 degrees. 
+   - After samples are dry, weigh each sample and record as W2 (inorganic/organic split).
+   - Subtract W1 from W2
+   - Place tray back into the oven and dry at 550 degrees.
+   - After samples are dry, weigh each sample and record as W3 (inorganic matter)
+   - Subtract W1 from W3.
+   - Subtract W3 from W2. Record W4 as organic matter.
 
 **Conclusion:**
 This adapted lab procedure allows the determination of suspended sediment concentrations and grain size distribution in water samples using the membrane filter apparatus and aluminum cups. The results will provide valuable insights into sediment dynamics and its potential impact on the aquatic environment in the studied location.

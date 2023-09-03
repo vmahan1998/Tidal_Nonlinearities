@@ -1,0 +1,79 @@
+---
+title: "Vertical Sediment Profile"
+author: "Vanessa Mahan"
+date: "2023-08-28"
+output: html_document
+---
+#
+```{r}
+sed_grams <- c(0.0019, 0.0021, 0.002,
+0.002, 0.0018, 0.0017)
+depth_m <- c(7, 7, 3, 3, 1, 1)
+
+# Load necessary libraries
+library(ggplot2)
+
+# Sample data (replace with your actual data)
+data <- data.frame(
+  Sample = c("Sample 1B", "Sample 2B", "Sample 1M", "Sample 2M","Sample 1S", "Sample 2S"),
+  SedimentWeight_g = c(0.0020, 0.0021, 0.002,
+0.002, 0.0018, 0.0017),  # Weight of sediment in grams
+  Volume_mL = c(1685, 1715, 1680, 1725, 1670, 1705),              # Volume of water sample in liters
+  Depth = c(7, 7, 3, 3, 1, 1)
+)
+
+# Convert volume to liters
+data$Volume_L <- data$Volume_mL / 1000
+
+# Calculate suspended sediment concentration in ppm
+data$SedimentConcentration_ppm <- (data$SedimentWeight_g / data$Volume_L) * 1e6
+
+# Plotting the vertical profile
+# Plotting the vertical profile
+ggplot(data, aes(x = SedimentConcentration_ppm, y = Depth, color = Depth, group = Depth)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +  # Add linear regression line
+  #coord_flip() +
+  scale_y_reverse(limits = c(7, 0)) +  # Set y-axis limits
+  labs(title = "Vertical Profile of Suspended Sediment Concentrations ADCP 1 (6:30pm ebb phase slack current (high tide at 5:30pm)_",
+       x = "Suspended Sediment Concentration (ppm)",
+       y = "Depth (m)",
+       color = "Sample Depth (m)") +
+  theme_minimal()+
+  guides(color = guide_legend(override.aes = list(shape = 19)))
+```
+```{r}
+sed_grams <- c(0.0019, 0.0021, 0.002,
+0.002, 0.0018, 0.0017)
+depth_m <- c(7, 7, 3, 3, 1, 1)
+
+# Load necessary libraries
+library(ggplot2)
+
+# Sample data (replace with your actual data)
+data <- data.frame(
+  Sample = c("Sample 1B", "Sample 2B", "Sample 1M", "Sample 2M","Sample 1S", "Sample 2S"),
+  SedimentWeight_g = c(0.0025, 0.0023, 0.0019, 0.0022, 0.0026, 0.0031),  # Weight of sediment in grams
+  Volume_mL = c(1550, 1510, 1640, 1585, 1725, 1660),              # Volume of water sample in liters
+  Depth = c(10, 10, 5, 5, 2, 2)
+)
+
+# Convert volume to liters
+data$Volume_L <- data$Volume_mL / 1000
+
+# Calculate suspended sediment concentration in ppm
+data$SedimentConcentration_ppm <- (data$SedimentWeight_g / data$Volume_L) * 1e6
+
+# Plotting the vertical profile
+# Plotting the vertical profile
+ggplot(data, aes(x = SedimentConcentration_ppm, y = Depth, color = Depth, group = Depth)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +  # Add linear regression line
+  scale_y_reverse(limits = c(10, 0)) +  # Set y-axis limits
+  labs(title = "Vertical Profile of Suspended Sediment Concentrations ADCP 2 (slack current 5:30pm high tide)",
+       x = "Suspended Sediment Concentration (ppm)",
+       y = "Depth (m)",
+       color = "Sample Depth (m)") +
+  theme_minimal()+
+  guides(color = guide_legend(override.aes = list(shape = 19)))
+```

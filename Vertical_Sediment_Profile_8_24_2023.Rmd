@@ -173,8 +173,8 @@ ADCP2_data_8_24_2023 <- data.frame(
 
 # Fit a linear model
 calibration_model <- glm(ADCP2_field_data ~ NTU_data, data = ADCP2_data_8_24_2023)
-inorganic_model<- glm()
-organic_model<-glm()
+#inorganic_model<- glm()
+#organic_model<-glm()
 # Extract the coefficients
 coeff_8_24_2023 <- coefficients(calibration_model)
 cat("Calibration Equation (ADCP2 = a * NTU + b): \n")

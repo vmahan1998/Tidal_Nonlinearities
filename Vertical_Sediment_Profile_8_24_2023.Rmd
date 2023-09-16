@@ -100,67 +100,81 @@ print(col_names)
 print(ntu_data)
 
 # Define the bin edges and labels
-bin_edges <- c(-Inf, 5, max(ntu_data$Depth_m) - 2, max(ntu_data$Depth_m))  # Adjusted bin edges
-bin_labels <- c("Bottom", "Middle", "Surface")
+bin_edges <- c(-Inf, 1.01, 2.01, 3.01, 4.01, 5.01, 6.01, 7.01, 8.01, 9.01, max(ntu_data$Depth_m))  # Adjusted bin edges
+bin_labels <- c("1", "2", "3", "4", "5", "6", "7", "8", "9", "10")
 
 # Use cut to create depth bins
 ntu_data$DepthBin <- cut(ntu_data$Depth_m, breaks = bin_edges, labels = bin_labels)
 
-# Now, you have a new column DepthBin in your dataframe
-
 # Summarize NTU data within each bin
 summary_ntu_data <- aggregate(Turb_NTUc ~ DepthBin, data = ntu_data, FUN = mean)
+
+# Print the result
+print(summary_ntu_data)
 ```
 ```{r}
 # Scatter plot of field values and NTU bin data
 # Create a data frame
 ADCP2_field_data <- data.frame(
   sed_con = c(
-    0.00000161290323,
-    0.00000152317881,
-    0.00000115853659,
-    0.00000138801262,
-    0.00000150724638,
-    0.00000186746988
+    1.612903226,
+1.523178808,
+1.158536585,
+1.388012618,
+1.507246377,
+1.86746988
   ),
+org_sed_con = c(0.774193548,
+0.728476821,
+0.487804878,
+0.504731861,
+0.52173913,
+0.602409639
+),
+inorg_sed_con = c(0.838709677,
+0.794701987,
+0.670731707,
+0.883280757,
+0.985507246,
+1.265060241
+),
   Depth_m = c(10.0, 10.0, 5.0, 5.0, 2.0, 2.0)
 )
-
-# Convert sed_con from (g/mL) to mg/L
-ADCP2_field_data$sed_con_mg_per_L <- ADCP2_field_data$sed_con * 1000
 
 # Print the updated data frame
 
 # Define the bin edges and labels
-bin_edges <- c(-Inf, 5.0, 2.0, 10.0)  # Adjusted bin edges
-bin_labels <- c("Surface","Middle", "Bottom")
+bin_edges <- c(-Inf, 2.0, 5.0, 10.0)  # Adjusted bin edges
+bin_labels <- c("2", "5", "10")
+
 # Use cut to create depth bins
 ADCP2_field_data$DepthBin <- cut(ADCP2_field_data$Depth_m, breaks = bin_edges, labels = bin_labels)
 
 # Now, you have a new column DepthBin in your dataframe
 
 # Summarize NTU data within each bin
-summary_field_data <- aggregate(sed_con_mg_per_L ~ DepthBin, data = ADCP2_field_data, FUN = mean)
+summary_field_data <- aggregate(sed_con ~ DepthBin, data = ADCP2_field_data, FUN = mean)
 
-# Define the desired order
-desired_order <- c("Bottom","Middle","Surface")
+# Filter data for DepthBin values 2, 5, and 10
+filtered_ntu_data <- summary_ntu_data[summary_ntu_data$DepthBin %in% c("2", "5", "10"), ]
 
-# Flip the dataframe
-summary_field_data_flipped <- summary_field_data[match(desired_order, summary_field_data$DepthBin), ]
+# Print the filtered data
+print(filtered_ntu_data)
 ```
 
 ```{r}
 #Calibrate the NTU data to suspended sediment concentrations
 # Create a data frame with your data
 ADCP2_data_8_24_2023 <- data.frame(
-  NTU_data = summary_ntu_data$Turb_NTUc,  # Replace with your NTU data
+  NTU_data = filtered_ntu_data$Turb_NTUc,  # Replace with your NTU data
   depth = summary_field_data$DepthBin,
-  ADCP2_field_data = summary_field_data_flipped$sed_con  # Replace with your ADCP2 field data
+  ADCP2_field_data = summary_field_data$sed_con  # Replace with your ADCP2 field data
 )
 
 # Fit a linear model
 calibration_model <- glm(ADCP2_field_data ~ NTU_data, data = ADCP2_data_8_24_2023)
-
+inorganic_model<- glm()
+organic_model<-glm()
 # Extract the coefficients
 coeff_8_24_2023 <- coefficients(calibration_model)
 cat("Calibration Equation (ADCP2 = a * NTU + b): \n")
@@ -183,18 +197,17 @@ print(NTU_mod_data)
 # Load the ggplot2 package
 library(ggplot2)
 
-# Create the plot with reversed y-axis
-ggplot(NTU_mod_data, aes(x = Depth_m)) +
-  geom_line(aes(y = predicted_sediment_concentrations, colour = "Sediment Concentration"), size = 1, color = "black") +
-  geom_point(aes(y = predicted_sediment_concentrations, colour = "Sediment Concentration"), size = 1, color = "black") +
-  geom_point(data=ADCP2_field_data, aes(x = Depth_m, y = sed_con_mg_per_L, color = "Field Sediment Concentration"), size = 2, shape = 21, fill = "red") +  
+# Create the plot with flipped Y-axis limits
+ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = Depth_m)) +
+  geom_line() +
   labs(
-    y = "Predicted Sediment Concentrations (mg/L)",
-    x = "Depth (m)",
-    title = "Vertical Profile of Predicted Sediment Concentrations for ADCP 2 on 8/24/2023 during Slack Tide"
+    title = "Vertical Profile of Suspended Sediment Concentrations",
+    x = "Predicted Sediment Concentrations mg/L",
+    y = "Depth (m)"
   ) +
-  theme_minimal() +
-  scale_y_reverse()
+  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
+  ylim(max(NTU_mod_data$Depth_m), min(NTU_mod_data$Depth_m)) +
+  theme_minimal()
 ```
 ```{r}
 ntu_data <- read.csv("ADCP1 8_24_23.csv")
@@ -293,14 +306,15 @@ library(ggplot2)
 
 # Create the plot with reversed y-axis
 ggplot(NTU_mod_data, aes(x = Depth_m)) +
-  geom_line(aes(y = predicted_sediment_concentrations, colour = "Sediment Concentration"), size = 1, color = "black") +
-  geom_point(aes(y = predicted_sediment_concentrations, colour = "Sediment Concentration"), size = 1, color = "black") +
+  geom_line(aes(y = predicted_sediment_concentrations, x = NTU_mod_data$Depth_m, colour = "Sediment Concentration"), size = 1, color = "black") +
+  geom_point(aes(y = predicted_sediment_concentrations, x = NTU_mod_data$Depth_m,colour = "Sediment Concentration"), size = 1, color = "black") +
   geom_point(data=ADCP1_field_data, aes(x = Depth_m, y = sed_con_mg_per_L, color = "Field Sediment Concentration"), size = 2, shape = 21, fill = "red") +  
   labs(
     y = "Predicted Sediment Concentrations (mg/L)",
     x = "Depth (m)",
     title = "Vertical Profile of Predicted Sediment Concentrations for ADCP 1 on 8/24/2023 during Ebb Tide"
   ) +
+  ylim(0,1) +
   theme_minimal() +
   scale_y_reverse()
 ```
@@ -336,28 +350,26 @@ summary_ntu_data <- aggregate(Turb_NTUc ~ DepthBin_m, data = ntu_data, FUN = mea
 # Create a data frame
 ADCP2_field_data <- data.frame(
   sed_con = c(
-    0.00000161290323,
-    0.00000152317881,
-    0.00000115853659,
-    0.00000138801262,
-    0.00000150724638,
-    0.00000186746988
+    1.612903226,
+1.523178808,
+1.158536585,
+1.388012618,
+1.507246377,
+1.86746988
   ),
   Depth_m = c(10.0, 10.0, 5.0, 5.0, 2.0, 2.0)
 )
 
-# Convert sed_con from (g/mL) to mg/L
-ADCP2_field_data$sed_con_mg_per_L <- ADCP2_field_data$sed_con * 1000
 
 #Predict Sediment Concentration based on depth
 # Create a data frame with your data
 vert_prof <- data.frame(
   depth = ADCP2_field_data$Depth_m,
-  ADCP1_field_data = ADCP2_field_data$sed_con_mg_per_L  # Replace with your ADCP2 field data
+  ADCP2_field_data = ADCP2_field_data$sed_con  # Replace with your ADCP2 field data
 )
 
 # Fit a linear model
-sed_depth_model <- glm(sed_con_mg_per_L ~ Depth_m, data = ADCP2_field_data)
+sed_depth_model <- glm(sed_con ~ Depth_m, data = ADCP2_field_data)
 
 #create dataframe of sediment field data
 Depth_m <- c(min(ntu_data$Depth_m),1, 2, 3, 4, 5, 6, 7, 8, 9, max(ntu_data$Depth_m))

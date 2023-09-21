@@ -5,12 +5,12 @@ Date,Time ,Tidal Conditions,Depth (meters),Sample (4 (0.5 L bottles)),Volume (mL
 8/24/2023,6:45 PM,Ebb- Neap Tide,3.00,2-2M,1725,0.1203,,0.1223,,0.002,0.1215,,0.0012,0.0008,1.15942029,0.463768116,0.695652174,Eureka Vertical Profile Taken
 8/24/2023,6:50 PM,Ebb- Neap Tide,1.00,2-1S,1670,0.1201,,0.1219,,0.0018,0.1211,,0.001,0.0008,1.077844311,0.479041916,0.598802395,Eureka Vertical Profile Taken
 8/24/2023,6:55 PM,Ebb- Neap Tide,1.00,2-2S,1705,0.1227,,0.1244,,0.0017,0.1236,,0.0009,0.0008,0.997067449,0.469208211,0.527859238,Eureka Vertical Profile Taken
-9/18/2023,9:47 AM,Flood- Post Hurricane,7.00,1-7B,1705,0.1222,0.1232,0.1285,0.1253,0.0084,,,,,4.926686217,,,Eureka Vertical Profile Taken
-9/18/2023,9:56 AM,Flood- Post Hurricane,7.00,1-8B,1705,0.123,0.123,0.1265,0.1269,0.0074,,,,,4.340175953,,,Eureka Vertical Profile Taken
-9/18/2023,10:00 AM,Flood- Post Hurricane,1.00,1-7S,1675,0.122,0.1217,0.1265,0.1254,0.0082,,,,,4.895522388,,,Eureka Vertical Profile Taken
-9/18/2023,10:05 AM,Flood- Post Hurricane,1.00,1-8S,1845,0.1222,0.1208,0.1287,0.1222,0.0079,,,,,4.281842818,,,Eureka Vertical Profile Taken
-9/18/2023,10:22 AM,Flood- Post Hurricane,3.00,1-8M,1770,0.1216,0.1201,0.1249,0.1248,0.008,,,,,4.519774011,,,Eureka Vertical Profile Taken
-9/18/2023,10:16 AM,Flood- Post Hurricane,3.00,1-7M,1725,0.1221,,0.1307,,0.0086,,,,,4.985507246,,,Eureka Vertical Profile Taken
+9/18/2023,9:47 AM,Flood- Post Hurricane,7.00,1-7B,1705,0.1222,0.1232,0.1285,0.1253,0.0084,0.1264,0.1246,0.0056,0.0028,4.926686217,1.642228739,3.284457478,Eureka Vertical Profile Taken
+9/18/2023,9:56 AM,Flood- Post Hurricane,7.00,1-8B,1705,0.123,0.123,0.1265,0.1269,0.0074,0.1254,0.1256,0.005,0.0024,4.340175953,1.407624633,2.93255132,Eureka Vertical Profile Taken
+9/18/2023,10:00 AM,Flood- Post Hurricane,1.00,1-7S,1675,0.122,0.1217,0.1265,0.1254,0.0082,0.125,0.1243,0.0056,0.0026,4.895522388,1.552238806,3.343283582,Eureka Vertical Profile Taken
+9/18/2023,10:05 AM,Flood- Post Hurricane,1.00,1-8S,1845,0.1222,0.1208,0.1287,0.1222,0.0079,0.1267,0.1217,0.0054,0.0025,4.281842818,1.35501355,2.926829268,Eureka Vertical Profile Taken
+9/18/2023,10:22 AM,Flood- Post Hurricane,3.00,1-8M,1770,0.1216,0.1201,0.1249,0.1248,0.008,0.1237,0.1233,0.0053,0.0027,4.519774011,1.525423729,2.994350282,Eureka Vertical Profile Taken
+9/18/2023,10:16 AM,Flood- Post Hurricane,3.00,1-7M,1725,0.1221,,0.1307,,0.0086,0.1279,,0.0058,0.0028,4.985507246,1.623188406,3.362318841,Eureka Vertical Profile Taken
 ,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,

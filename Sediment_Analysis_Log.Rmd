@@ -7,309 +7,60 @@ output: html_document
 # Sampling Data Analysis Log
 ```{r}
 rm(list = ls())
-```
-
-## Sample Concentrations from 8/24/2023 
-- Initial samples taken
-- lab analysis was successful
-- sampling timing was off
-```{r}
-sed_grams <- c(0.0019, 0.0021, 0.002,
-0.002, 0.0018, 0.0017)
-depth_m <- c(7, 7, 3, 3, 1, 1)
-
-# Load necessary libraries
 library(ggplot2)
-
-# Sample data (replace with your actual data)
-data <- data.frame(
-  Sample = c("Sample 1B", "Sample 2B", "Sample 1M", "Sample 2M","Sample 1S", "Sample 2S"),
-  SedimentWeight_g = c(0.0020, 0.0021, 0.002,
-0.002, 0.0018, 0.0017),  # Weight of sediment in grams
-  Volume_mL = c(1685, 1715, 1680, 1725, 1670, 1705),              # Volume of water sample in liters
-  Depth = c(7, 7, 3, 3, 1, 1)
-)
-
-# Convert volume to liters
-data$Volume_L <- data$Volume_mL / 1000
-
-# Calculate suspended sediment concentration in ppm
-data$SedimentConcentration_ppm <- (data$SedimentWeight_g / data$Volume_L) * 1e6
-
-# Plotting the vertical profile
-# Plotting the vertical profile
-ggplot(data, aes(x = SedimentConcentration_ppm, y = Depth, color = Depth, group = Depth)) +
-  geom_point(size = 3) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +  # Add linear regression line
-  #coord_flip() +
-  scale_y_reverse(limits = c(7, 0)) +  # Set y-axis limits
-  labs(title = "Vertical Profile of Suspended Sediment Concentrations ADCP 1 (6:30pm ebb phase slack current (high tide at 5:30pm)_",
-       x = "Suspended Sediment Concentration (ppm)",
-       y = "Depth (m)",
-       color = "Sample Depth (m)") +
-  theme_minimal()+
-  guides(color = guide_legend(override.aes = list(shape = 19)))
 ```
 
+## Aggregating Vertical Profiles from Eureka Probe
+
+### ADCP 1 Data
 ```{r}
-sed_grams <- c(0.0019, 0.0021, 0.002,
-0.002, 0.0018, 0.0017)
-depth_m <- c(7, 7, 3, 3, 1, 1)
-
-# Load necessary libraries
-library(ggplot2)
-
-# Sample data (replace with your actual data)
-data <- data.frame(
-  Sample = c("Sample 1B", "Sample 2B", "Sample 1M", "Sample 2M","Sample 1S", "Sample 2S"),
-  SedimentWeight_g = c(0.0025, 0.0023, 0.0019, 0.0022, 0.0026, 0.0031),  # Weight of sediment in grams
-  Volume_mL = c(1550, 1510, 1640, 1585, 1725, 1660),              # Volume of water sample in liters
-  Depth = c(10, 10, 5, 5, 2, 2)
-)
-
-# Convert volume to liters
-data$Volume_L <- data$Volume_mL / 1000
-
-# Calculate suspended sediment concentration in ppm
-data$SedimentConcentration_ppm <- (data$SedimentWeight_g / data$Volume_L) * 1e6
-
-# Plotting the vertical profile
-# Plotting the vertical profile
-ggplot(data, aes(x = SedimentConcentration_ppm, y = Depth, color = Depth, group = Depth)) +
-  geom_point(size = 3) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +  # Add linear regression line
-  scale_y_reverse(limits = c(10, 0)) +  # Set y-axis limits
-  labs(title = "Vertical Profile of Suspended Sediment Concentrations ADCP 2 (slack current 5:30pm high tide)",
-       x = "Suspended Sediment Concentration (ppm)",
-       y = "Depth (m)",
-       color = "Sample Depth (m)") +
-  theme_minimal()+
-  guides(color = guide_legend(override.aes = list(shape = 19)))
-```
-## 9/6/2023 Calibrating the Eureka Probe Turbidity Data to the Field Samples Collected on 8/24/2023
-- aggregates turbidity data (NTUs) in to 3 bins (bottom, middle, surface) to match sampling locations
-```{r}
-ntu_data <- read.csv("ADCP2 8_24_23.csv")
-
-# apply turbidity correction
-ntu_data$Turb_NTUc <- ntu_data$Turb_NTU + 0.77
-
-# List the column names
-col_names <- names(ntu_data)
-print(col_names)
-print(ntu_data)
-
-# Define the bin edges and labels
-bin_edges <- c(-Inf, 1.01, 2.01, 3.01, 4.01, 5.01, 6.01, 7.01, 8.01, 9.01, max(ntu_data$Depth_m))  # Adjusted bin edges
-bin_labels <- c(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0)
-
-# Use cut to create depth bins
-ntu_data$DepthBin <- cut(ntu_data$Depth_m, breaks = bin_edges, labels = bin_labels)
-
-# Summarize NTU data within each bin
-summary_ntu_data <- aggregate(Turb_NTUc ~ DepthBin, data = ntu_data, FUN = mean)
-
-# Print the result
-print(summary_ntu_data)
-```
-
-```{r}
-# Scatter plot of field values and NTU bin data
-# Create a data frame
-ADCP2_field_data <- data.frame(
-  sed_con = c(
-    1.612903226,
-1.523178808,
-1.158536585,
-1.388012618,
-1.507246377,
-1.86746988
-  ),
-org_sed_con = c(0.774193548,
-0.728476821,
-0.487804878,
-0.504731861,
-0.52173913,
-0.602409639
-),
-inorg_sed_con = c(0.838709677,
-0.794701987,
-0.670731707,
-0.883280757,
-0.985507246,
-1.265060241
-),
-  Depth_m = c(10.0, 10.0, 5.0, 5.0, 2.0, 2.0)
-)
-
-# Print the updated data frame
-
-# Define the bin edges and labels
-bin_edges <- c(-Inf, 2.0, 5.0, 10.0)  # Adjusted bin edges
-bin_labels <- c(2.0, 5.0, 10.0)
-
-# Use cut to create depth bins
-ADCP2_field_data$DepthBin <- cut(ADCP2_field_data$Depth_m, breaks = bin_edges, labels = bin_labels)
-
-# Now, you have a new column DepthBin in your dataframe
-
-# Summarize NTU data within each bin
-summary_field_data <- aggregate(sed_con ~ DepthBin, data = ADCP2_field_data, FUN = mean)
-
-# Filter data for DepthBin values 2, 5, and 10
-filtered_ntu_data <- summary_ntu_data[summary_ntu_data$DepthBin %in% c(2.0, 5.0, 10.0), ]
-
-# Print the filtered data
-print(filtered_ntu_data)
-```
-
-```{r}
-#Calibrate the NTU data to suspended sediment concentrations
-# Create a data frame with your data
-ADCP2_data_8_24_2023 <- data.frame(
-  NTU_data = filtered_ntu_data$Turb_NTUc,  # Replace with your NTU data
-  depth = summary_field_data$DepthBin,
-  ADCP2_field_data = summary_field_data$sed_con  # Replace with your ADCP2 field data
-)
-
-# Fit a linear model
-calibration_model <- glm(ADCP2_field_data ~ NTU_data, data = ADCP2_data_8_24_2023)
-#inorganic_model<- glm()
-#organic_model<-glm()
-# Extract the coefficients
-coeff_8_24_2023 <- coefficients(calibration_model)
-cat("Calibration Equation (ADCP2 = a * NTU + b): \n")
-cat("a =", coeff_8_24_2023[2], "\n")
-cat("b =", coeff_8_24_2023[1], "\n")
-
-#create dataframe of ntu field data
-NTU_data <- ntu_data$Turb_NTUc
-NTU_mod_data <- as.data.frame(NTU_data)
-NTU_mod_data$Depth_m <- ntu_data$Depth_m
-
-## Predict Response
-NTU_mod_data$predicted_sediment_concentrations = predict(calibration_model, NTU_mod_data, type = "response")
-# Print the predicted values
-print(NTU_mod_data)
-```
-
-```{r}
-### Plot predicted values
-# Load the ggplot2 package
-# Create the plot with flipped Y-axis limits and linear regression line
-ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
-  geom_line() +
-  labs(
-    title = "Vertical Profile of Suspended Sediment Concentrations 8/24/2023",
-    x = "Predicted Sediment Concentrations mg/L",
-    y = "Turbidity (NTU)"
-  ) +
-  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
-  ylim(min(NTU_mod_data$NTU_data), max(NTU_mod_data$NTU_data)) +
-  theme_minimal()
-```
-```{r}
-### Plot predicted values
-# Load the ggplot2 package
-# Create the plot with flipped Y-axis limits and linear regression line
-ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_mod_data$Depth_m)) +
-  geom_line() +
-  labs(
-    title = "Vertical Profile of Suspended Sediment Concentrations 8/24/2023",
-    x = "Predicted Sediment Concentrations mg/L",
-    y = "Turbidity (NTU)"
-  ) +
-  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
-  ylim(max(NTU_mod_data$Depth_m), min(NTU_mod_data$Depth_m)) +
-  theme_minimal()
-
-#geom_line(ADCP2_data_8_24_2023, aes(x = ADCP2_data_8_24_2023$ADCP2_field_data, y = ADCP2_data_8_24_2023$depth)) +
-```
-
-## Hurricane Conditions
-Aggregate and process
-```{r}
-# Pre-storm conditions
-ntu_9_15_ADCP2 <- read.csv("ADCP2 09_15-VM.csv")
-
-# List the column names
-col_names <- names(ntu_data)
-print(col_names)
-print(ntu_data)
-
-# Define depth bins (adjust these based on your data)
-bin_edges <- c(-Inf, 3, 6, Inf)  # Example bins for surface, mid, and bottom
-bin_labels <- c("Surface", "Mid", "Bottom")
-
-# Use cut to create depth bins
-ntu_9_15_ADCP2$DepthBin <- cut(ntu_9_15_ADCP2$Depth_m, breaks = bin_edges, labels = bin_labels)
-
-# Find Outliers in data (probe was out of the water)
-Q1 <- quantile(ntu_9_15_ADCP2$Turb_NTU, 0.25)
-Q3 <- quantile(ntu_9_15_ADCP2$Turb_NTU, 0.75)
-IQR <- Q3 - Q1
-
-lower_bound <- Q1 - 1.5 * IQR
-upper_bound <- Q3 + 1.5 * IQR
-
-outliers <- ntu_9_15_ADCP2$Turb_NTU < lower_bound | ntu_9_15_ADCP2$Turb_NTU > upper_bound
-
-# Remove Outliers
-ntu_data_clean <- ntu_9_15_ADCP2[!outliers, ]
-
-# Summarize NTU data within each bin
-summary_ntu_data_9_15_23 <- aggregate(Turb_NTU ~ DepthBin, data = ntu_data_clean, FUN = mean)
-
-# Print the result
-print(summary_ntu_data_9_15_23)
-```
-
-```{r}
-# Post-storm conditions
-ntu_8_24_ADCP1 <- read.csv("ADCP1 8_24_23.csv")
+# Load Vertical Profile Data
+ntu_8_24_ADCP1 <- read.csv("ADCP1 8_24_23.csv") 
 ntu_9_18_ADCP1 <- read.csv("ADCP1 9_18_23.csv")
 
-# apply turbidity correction
+# apply turbidity correction to data from 8/24/2023
+## probe calibration error fixed for other profiles
 ntu_8_24_ADCP1$Turb_NTU <- ntu_8_24_ADCP1$Turb_NTU + 0.55
 
-# List the column names
-col_names <- names(ntu_8_24_ADCP1)
-col_names <- names(c)
-print(col_names)
-print(ntu_data)
+# List the column names (check if data was loaded correctly)
+col_names_8_24 <- names(ntu_8_24_ADCP1)
+col_names_9_18 <- names(ntu_9_18_ADCP1)
+print(col_names_8_24)
+print(col_names_9_18)
 
-# Define depth bins (adjust these based on your data)
-bin_edges <- c(-Inf, 3, 6, Inf)  # Example bins for surface, mid, and bottom
+# Define depth bins (these adjust based on changing tidal conditions)
+# Calculate quartiles for the 'Depth' column (thirds for bottom, middle, surface depth bins)
+quartiles_8_24 <- quantile(ntu_8_24_ADCP1$Depth_m, probs = c(0, 1/3, 2/3, 1))
+quartiles_9_18 <- quantile(ntu_9_18_ADCP1$Depth_m, probs = c(0, 1/3, 2/3, 1))
+
+# Define bin edges based on quartiles
+bin_edges_8_24 <- c(-Inf, quartiles_8_24[2], quartiles_8_24[3], Inf)
+bin_edges_9_18 <- c(-Inf, quartiles_9_18[2], quartiles_9_18[3], Inf)
+
+# Define Depth Bin to match field sample data
 bin_labels <- c("Surface", "Mid", "Bottom")
 
-# Use cut to create depth bins
-ntu_8_24_ADCP1$DepthBin <- cut(ntu_8_24_ADCP1$Depth_m, breaks = bin_edges, labels = bin_labels)
-ntu_9_18_ADCP1$DepthBin <- cut(ntu_9_18_ADCP1$Depth_m, breaks = bin_edges, labels = bin_labels)
+# Use cut to create depth bins in the data
+ntu_8_24_ADCP1$DepthBin <- cut(ntu_8_24_ADCP1$Depth_m, breaks = bin_edges_8_24, labels = bin_labels)
+ntu_9_18_ADCP1$DepthBin <- cut(ntu_9_18_ADCP1$Depth_m, breaks = bin_edges_9_18, labels = bin_labels)
 
 # Find Outliers in data (probe was out of the water)
+# Example threshold (set this based on normal range of data)
+lower_threshold <- 0.0 # no negative turbidity
+upper_threshold <- 10.0 # values not typically above this range
+
+# Identify rows with noise at the beginning and end
 ## 8/24/23
-Q1_8_24 <- quantile(ntu_8_24_ADCP1$Turb_NTU, 0.25)
-Q3_8_24 <- quantile(ntu_8_24_ADCP1$Turb_NTU, 0.75)
-IQR_8_24 <- Q3_8_24 - Q1_8_24
-
-lower_bound_8_24 <- Q1_8_24 - 1.5 * IQR_8_24
-upper_bound_8_24 <- Q3_8_24 + 1.5 * IQR_8_24
-
-outliers_8_24 <- ntu_8_24_ADCP1$Turb_NTU < lower_bound_8_24 | ntu_8_24_ADCP1$Turb_NTU > upper_bound_8_24
+noise_8_24 <- lower_threshold > ntu_8_24_ADCP1$Turb_NTU | ntu_8_24_ADCP1$Turb_NTU > upper_threshold
+print(noise_8_24)
 
 ## 9/18/23
-Q1_9_18 <- quantile(ntu_9_18_ADCP1$Turb_NTU, 0.25)
-Q3_9_18 <- quantile(ntu_9_18_ADCP1$Turb_NTU, 0.75)
-IQR_9_18 <- Q3_9_18 - Q1_9_18
+noise_9_18 <- ntu_9_18_ADCP1$Turb_NTU < lower_threshold | ntu_9_18_ADCP1$Turb_NTU > upper_threshold
+print(noise_9_18)
 
-lower_bound_9_18 <- Q1_9_18 - 1.5 * IQR_9_18
-upper_bound_9_18 <- Q3_9_18 + 1.5 * IQR_9_18
-
-outliers_9_18 <- ntu_9_18_ADCP1$Turb_NTU < lower_bound_9_18 | ntu_9_18_ADCP1$Turb_NTU > upper_bound_9_18
-
-# Remove Outliers
-ntu_data_clean_8_24_23 <- ntu_8_24_ADCP1[!outliers_8_24, ]
-ntu_data_clean_9_18_23 <- ntu_9_18_ADCP1[!outliers_9_18, ]
+# Remove noise from data
+ntu_data_clean_8_24_23 <- ntu_8_24_ADCP1[!noise_8_24, ]
+ntu_data_clean_9_18_23 <- ntu_9_18_ADCP1[!noise_9_18, ]
 
 # Summarize NTU data within each bin
 summary_ntu_data_8_24_23 <- aggregate(Turb_NTU ~ DepthBin, data = ntu_data_clean_8_24_23, FUN = mean)
@@ -319,7 +70,7 @@ summary_ntu_data_9_18_23 <- aggregate(Turb_NTU ~ DepthBin, data = ntu_data_clean
 print(summary_ntu_data_8_24_23)
 print(summary_ntu_data_9_18_23)
 
-# matching field data
+# ADCP 1 matching field data
 sed_con_ADCP_1 <- read.csv("Sediment_Sampling_Datalog_ADCP_1.csv")
 
 ADCP1_sed_con_8_24 <- sed_con_ADCP_1[1:6,]
@@ -327,49 +78,194 @@ ADCP1_sed_con_9_18 <- sed_con_ADCP_1[7:12,]
 
 ## Bin data
 # Define depth bins (adjust these based on your data)
-bin_edges <- c(-Inf, 2, 6, Inf)  # Example bins for surface, mid, and bottom
+bin_edges <- c(-Inf, 2.99, 5, Inf)  # Example bins for surface, mid, and bottom
 bin_labels <- c("Surface", "Mid", "Bottom")
 
 ADCP1_sed_con_8_24$DepthBin <- cut(ADCP1_sed_con_8_24$Depth..meters., breaks = bin_edges, labels = bin_labels)
 ADCP1_sed_con_9_18$DepthBin <- cut(ADCP1_sed_con_9_18$Depth..meters., breaks = bin_edges, labels = bin_labels)
 
 # Summarize sediment concentration data within each bin
+# total suspended sediments
 summary_ADCP1_sed_con_8_24 <- aggregate(Total.Sups.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_8_24, FUN = mean)
 summary_ADCP1_sed_con_9_18 <- aggregate(Total.Sups.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_9_18, FUN = mean)
+
+# organic sediment concentration
+summary_ADCP1_org_sed_con_8_24 <- aggregate( Total.Organic.Concentration..mg.L.~ DepthBin, data = ADCP1_sed_con_8_24, FUN = mean)
+summary_ADCP1_org_sed_con_9_18 <- aggregate( Total.Organic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_9_18, FUN = mean)
+
+# inorganic sediment concentration
+summary_ADCP1_inorg_sed_con_8_24 <- aggregate( Total.Inorganic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_8_24, FUN = mean)
+summary_ADCP1_inorg_sed_con_9_18 <- aggregate( Total.Inorganic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_9_18, FUN = mean)
 
 # Print the result
 print(summary_ADCP1_sed_con_8_24)
 print(summary_ADCP1_sed_con_9_18)
+print(summary_ADCP1_org_sed_con_8_24)
+print(summary_ADCP1_org_sed_con_9_18)
+print(summary_ADCP1_inorg_sed_con_8_24)
+print(summary_ADCP1_inorg_sed_con_9_18)
 
 ## Store data in dataframe
 ADCP1_data_8_24_23 <- data.frame(
   NTU_data = summary_ntu_data_8_24_23$Turb_NTU,  # Replace with your NTU data
   depth = summary_ntu_data_8_24_23$DepthBin,
-  Sed_Con_mgL = summary_ADCP1_sed_con_8_24$Total.Sups.Concentration..mg.L.  # Replace with your ADCP2 field data
+  Sed_Con_mgL = summary_ADCP1_sed_con_8_24$Total.Sups.Concentration..mg.L.,
+  Org_Con_mgL = summary_ADCP1_org_sed_con_8_24$Total.Organic.Concentration..mg.L.,
+  Inorg_Con_mgL = summary_ADCP1_inorg_sed_con_8_24$Total.Inorganic.Concentration..mg.L.# Replace with your ADCP1 field data
 )
 
 ADCP1_data_9_18_23 <- data.frame(
   NTU_data = summary_ntu_data_9_18_23$Turb_NTU,  # Replace with your NTU data
   depth = summary_ntu_data_9_18_23$DepthBin,
-  Sed_Con_mgL = summary_ADCP1_sed_con_9_18$Total.Sups.Concentration..mg.L.  # Replace with your ADCP2 field data
+  Sed_Con_mgL = summary_ADCP1_sed_con_9_18$Total.Sups.Concentration..mg.L.,
+  Org_Con_mgL = summary_ADCP1_org_sed_con_9_18$Total.Organic.Concentration..mg.L.,
+  Inorg_Con_mgL = summary_ADCP1_inorg_sed_con_9_18$Total.Inorganic.Concentration..mg.L.# Replace with your ADCP1 field data
 )
 
 # Combine data
 combined_ADCP1_data <- rbind(ADCP1_data_8_24_23, ADCP1_data_9_18_23)
+print(combined_ADCP1_data)
 ```
 
+### ADCP 2 Data
+
+```{r}
+# Post-storm conditions
+ntu_8_24_ADCP2 <- read.csv("ADCP2 8_24_23.csv")
+ntu_9_15_ADCP2 <- read.csv("ADCP2 09_15-VM.csv")
+
+# apply turbidity correction
+ntu_8_24_ADCP2$Turb_NTU <- ntu_8_24_ADCP2$Turb_NTU + 0.77
+
+# List the column names
+col_names_8_24 <- names(ntu_8_24_ADCP2)
+col_names_9_15 <- names(ntu_9_15_ADCP2)
+print(col_names_8_24)
+print(col_names_9_15)
+
+# Define depth bins (adjust these based on your data)
+# Calculate quartiles for the 'Depth' column
+quartiles_8_24 <- quantile(ntu_8_24_ADCP2$Depth_m, probs = c(0, 1/3, 2/3, 1))
+quartiles_9_15 <- quantile(ntu_9_15_ADCP2$Depth_m, probs = c(0, 1/3, 2/3, 1))
+
+# Define bin edges based on quartiles
+bin_edges_8_24 <- c(-Inf, quartiles_8_24[2], quartiles_8_24[3], Inf)
+bin_edges_9_15 <- c(-Inf, quartiles_9_15[2], quartiles_9_15[3], Inf)
+
+bin_labels <- c("Surface", "Mid", "Bottom")
+
+# Use cut to create depth bins
+ntu_8_24_ADCP2$DepthBin <- cut(ntu_8_24_ADCP2$Depth_m, breaks = bin_edges_8_24, labels = bin_labels)
+ntu_9_15_ADCP2$DepthBin <- cut(ntu_9_15_ADCP2$Depth_m, breaks = bin_edges_9_15, labels = bin_labels)
+
+# Find Outliers in data (probe was out of the water)
+# Example threshold (you should set this based on your data)
+lower_threshold <- 0.0
+upper_threshold <- 10.0
+
+# Identify rows with noise at the beginning and end
+## 8/24/23
+noise_8_24 <- lower_threshold > ntu_8_24_ADCP2$Turb_NTU | ntu_8_24_ADCP2$Turb_NTU > upper_threshold
+print(noise_8_24)
+
+## 9/15/23
+noise_9_15 <- ntu_9_15_ADCP2$Turb_NTU < lower_threshold | ntu_9_15_ADCP2$Turb_NTU > upper_threshold
+print(noise_9_15)
+
+# Remove Outliers
+ntu_data_clean_8_24_23 <- ntu_8_24_ADCP2[!noise_8_24, ]
+ntu_data_clean_9_15_23 <- ntu_9_15_ADCP2[!noise_9_15, ]
+print(ntu_data_clean_9_15_23)
+
+# Summarize NTU data within each bin
+summary_ntu_data_8_24_23 <- aggregate(Turb_NTU ~ DepthBin, data = ntu_data_clean_8_24_23, FUN = mean)
+summary_ntu_data_9_15_23 <- aggregate(Turb_NTU ~ DepthBin, data = ntu_data_clean_9_15_23, FUN = mean)
+
+# Print the result
+print(summary_ntu_data_8_24_23)
+print(summary_ntu_data_9_15_23)
+
+# matching field data
+sed_con_ADCP_2 <- read.csv("Sediment_Sampling_Datalog_ADCP_2.csv")
+
+ADCP2_sed_con_8_24 <- sed_con_ADCP_2[1:6,]
+ADCP2_sed_con_9_15 <- sed_con_ADCP_2[13:18,]
+
+## Bin data
+# Define depth bins (adjust these based on your data)
+bin_edges <- c(-Inf, 2.99, 5, Inf)  # Example bins for surface, mid, and bottom
+bin_labels <- c("Surface", "Mid", "Bottom")
+
+ADCP2_sed_con_8_24$DepthBin <- cut(ADCP2_sed_con_8_24$Depth..meters., breaks = bin_edges, labels = bin_labels)
+ADCP2_sed_con_9_15$DepthBin <- cut(ADCP2_sed_con_9_15$Depth..meters., breaks = bin_edges, labels = bin_labels)
+
+# Summarize sediment concentration data within each bin
+# total sediment concentrations
+summary_ADCP2_sed_con_8_24 <- aggregate(Total.Sediment.Concentration..mg.L. ~ DepthBin, data = ADCP2_sed_con_8_24, FUN = mean)
+summary_ADCP2_sed_con_9_15 <- aggregate(Total.Sediment.Concentration..mg.L. ~ DepthBin, data = ADCP2_sed_con_9_15, FUN = mean)
+
+# organic sediment concentration
+summary_ADCP2_org_sed_con_8_24 <- aggregate( Total.Organic.Concentration..mg.L.~ DepthBin, data = ADCP1_sed_con_8_24, FUN = mean)
+summary_ADCP2_org_sed_con_9_15 <- aggregate( Total.Organic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_9_18, FUN = mean)
+
+# inorganic sediment concentration
+summary_ADCP2_inorg_sed_con_8_24 <- aggregate( Total.Inorganic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_8_24, FUN = mean)
+summary_ADCP2_inorg_sed_con_9_15 <- aggregate( Total.Inorganic.Concentration..mg.L. ~ DepthBin, data = ADCP1_sed_con_9_18, FUN = mean)
+
+# Print the result
+print(summary_ADCP2_sed_con_8_24)
+print(summary_ADCP2_sed_con_9_15)
+print(summary_ADCP2_org_sed_con_8_24)
+print(summary_ADCP2_org_sed_con_9_15)
+print(summary_ADCP2_inorg_sed_con_8_24)
+print(summary_ADCP2_inorg_sed_con_9_15)
+
+## Store data in dataframe
+ADCP2_data_8_24_23 <- data.frame(
+  NTU_data = summary_ntu_data_8_24_23$Turb_NTU,  # Replace with your NTU data
+  depth = summary_ntu_data_8_24_23$DepthBin,
+  Sed_Con_mgL = summary_ADCP2_sed_con_8_24$Total.Sediment.Concentration..mg.L.,  # Replace with your ADCP2 field data
+  Org_Con_mgL = summary_ADCP2_org_sed_con_8_24$Total.Organic.Concentration..mg.L.,
+  Inorg_Con_mgL = summary_ADCP2_inorg_sed_con_8_24$Total.Inorganic.Concentration..mg.L.)
+
+ADCP2_data_9_15_23 <- data.frame(
+  NTU_data = summary_ntu_data_9_15_23$Turb_NTU,  # Replace with your NTU data
+  depth = summary_ntu_data_9_15_23$DepthBin,
+  Sed_Con_mgL = summary_ADCP2_sed_con_9_15$Total.Sediment.Concentration..mg.L.,  # Replace with your ADCP2 field data
+  Org_Con_mgL = summary_ADCP2_org_sed_con_9_15$Total.Organic.Concentration..mg.L.,
+  Inorg_Con_mgL = summary_ADCP2_inorg_sed_con_9_15$Total.Inorganic.Concentration..mg.L.)
+
+# Combine data
+combined_ADCP2_data <- rbind(ADCP2_data_8_24_23, ADCP2_data_9_15_23)
+print(combined_ADCP2_data)
+```
+#### Fit a regression line
 ```{r}
 #Calibrate the NTU data to suspended sediment concentrations
+# Combine data from both ADCP locations
+combined_ADCP_data <- rbind(combined_ADCP1_data, combined_ADCP2_data)
+print(combined_ADCP_data)
 
 # Fit a linear model
-calibration_model <- glm(Sed_Con_mgL ~ NTU_data, data = combined_ADCP1_data)
-#inorganic_model<- glm()
-#organic_model<-glm()
+SSC_calibration_model <- lm(Sed_Con_mgL ~ NTU_data, data = combined_ADCP_data)
+OrgSSC_calibration_model <- lm(Org_Con_mgL ~ NTU_data, data = combined_ADCP_data)
+InorgSSC_calibration_model <- lm(Inorg_Con_mgL ~ NTU_data, data = combined_ADCP_data)
+
 # Extract the coefficients
-coeff_ADCP1 <- coefficients(calibration_model)
-cat("Calibration Equation (ADCP2 = a * NTU + b): \n")
-cat("a =", coeff_ADCP1[2], "\n")
-cat("b =", coeff_ADCP1[1], "\n")
+coeff_SSC <- coefficients(calibration_model)
+cat("Calibration Equation (SSC = a * NTU + b): \n")
+cat("a =", coeff_SSC[2], "\n")
+cat("b =", coeff_SSC[1], "\n")
+
+coeff_OrgSSC <- coefficients(OrgSSC_calibration_model)
+cat("Calibration Equation (OrgSSC = a * NTU + b): \n")
+cat("a =", coeff_OrgSSC[2], "\n")
+cat("b =", coeff_OrgSSC[1], "\n")
+
+coeff_InorgSSC <- coefficients(InorgSSC_calibration_model)
+cat("Calibration Equation (InorgSSC = a * NTU + b): \n")
+cat("a =", coeff_InorgSSC[2], "\n")
+cat("b =", coeff_InorgSSC[1], "\n")
 
 #create dataframe of ntu field data
 NTU_data <- ntu_data_clean_9_18_23$Turb_NTU
@@ -377,26 +273,60 @@ NTU_mod_data <- as.data.frame(NTU_data)
 NTU_mod_data$Depth_m <- ntu_data_clean_9_18_23$Depth_m
 
 ## Predict Response
-NTU_mod_data$predicted_sediment_concentrations = predict(calibration_model, NTU_mod_data, type = "response")
+NTU_mod_data$predicted_sediment_concentrations = predict(SSC_calibration_model, NTU_mod_data, type = "response")
+NTU_mod_data$predicted_OrgSSC_mgL = predict(OrgSSC_calibration_model, NTU_mod_data, type = "response")
+NTU_mod_data$predicted_InorgSSC_mgL = predict(InorgSSC_calibration_model, NTU_mod_data, type = "response")
+
 # Print the predicted values
 print(NTU_mod_data)
 ```
+```{r}
+# Load the ggplot2 package
+library(ggplot2)
+
+# Create the plot with flipped Y-axis limits and linear regression line with confidence intervals
+ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
+  geom_point(aes(color = "Total Sediment"), size = 1) +  # Add points to the plot for Total Sediment
+  
+  # Add smoothed lines with confidence intervals for different sediment types
+  geom_smooth(aes(color = "Total Sediment"), method = "glm", formula = y ~ x, se = TRUE, size = 0.5) +
+  geom_point(aes(y = predicted_OrgSSC_mgL, color = "Organic Sediment"), size = 1) +  # Add points for Organic Sediment
+  geom_smooth(aes(y = predicted_OrgSSC_mgL, color = "Organic Sediment"), method = "glm", formula = y ~ x, se = TRUE, size = 0.5) +
+  geom_point(aes(y = predicted_InorgSSC_mgL, color = "Inorganic Sediment"), size = 1) +  # Add points for Inorganic Sediment
+  geom_smooth(aes(y = predicted_InorgSSC_mgL, color = "Inorganic Sediment"), method = "glm", formula = y ~ x, se = TRUE, size = 0.5) +
+  
+  # Set the color scale and labels for the legend, and adjust legend background
+  scale_color_manual(values = c("Total Sediment" = "blue", "Organic Sediment" = "red", "Inorganic Sediment" = "green"),
+                     labels = c("Total Sediment", "Organic Sediment", "Inorganic Sediment")) +
+  
+  labs(
+    title = "Calibration of Suspended Sediment Concentrations (mg/L) to Turbidity Measurements (NTUs)" ,
+    x = "Predicted Sediment Concentrations mg/L",
+    y = "Turbidity (NTU)"
+  ) +
+  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
+  ylim(min(NTU_mod_data$NTU_data), max(NTU_mod_data$NTU_data)) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 11))  # Adjust the size as needed
+
+```
+
 
 ```{r}
 ### Plot predicted values
 # Load the ggplot2 package
 # Create the plot with flipped Y-axis limits and linear regression line
 
-ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
-  geom_line() +
-  labs(
-    title = "Vertical Profile of Suspended Sediment Concentrations 9/18/2023",
-    x = "Predicted Sediment Concentrations mg/L",
-    y = "Turbidity (NTU)"
-  ) +
-  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
-  ylim(min(NTU_mod_data$NTU_data), max(NTU_mod_data$NTU_data)) +
-  theme_minimal()
+#ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
+#  geom_line() +
+#  labs(
+#    title = "Vertical Profile of Suspended Sediment Concentrations 9/18/2023",
+#    x = "Predicted Sediment Concentrations mg/L",
+#    y = "Turbidity (NTU)"
+#  ) +
+#  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
+#  ylim(min(NTU_mod_data$NTU_data), max(NTU_mod_data$NTU_data)) +
+#  theme_minimal()
 ```
 ```{r}
 ### Plot predicted values
@@ -405,7 +335,7 @@ ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
 ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_mod_data$Depth_m)) +
   geom_line() +
   labs(
-    title = "Vertical Profile of Suspended Sediment Concentrations 8/24/2023",
+    title = "Vertical Profile of Suspended Sediment Concentrations 9/18/2023",
     x = "Predicted Sediment Concentrations mg/L",
     y = "Depth (m)"
   ) +
@@ -413,5 +343,21 @@ ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_mod_data
   ylim(max(NTU_mod_data$Depth_m), min(NTU_mod_data$Depth_m)) +
   theme_minimal()
 
-#geom_line(ADCP2_data_8_24_2023, aes(x = ADCP2_data_8_24_2023$ADCP2_field_data, y = ADCP2_data_8_24_2023$depth)) +
+# Create the plot with flipped Y-axis limits and linear regression line with confidence intervals
+ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
+  geom_point() +  # Add points to the plot
+  geom_smooth(method = "glm", formula = y ~ x, se = TRUE, color = "blue", size = 0.5) +  # Add a smoothed line with confidence intervals
+  labs(
+    title = "Calibration of Suspended Sediment Concentrations (mg/L) to Turbidity Measurements (NTUs)" ,
+    x = "Predicted Sediment Concentrations mg/L",
+    y = "Turbidity (NTU)"
+  ) +
+  xlim(min(NTU_mod_data$predicted_sediment_concentrations), max(NTU_mod_data$predicted_sediment_concentrations)) +
+  ylim(min(NTU_mod_data$NTU_data), max(NTU_mod_data$NTU_data)) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 11))  # Adjust the size as needed
+
+# Print the summary of the model to see confidence intervals
+model_summary <- summary(calibration_model)
+print(model_summary)
 ```

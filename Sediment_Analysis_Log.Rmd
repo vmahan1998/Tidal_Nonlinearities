@@ -345,7 +345,8 @@ ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_mod_data
 
 # Create the plot with flipped Y-axis limits and linear regression line with confidence intervals
 ggplot(NTU_mod_data, aes(x = predicted_sediment_concentrations, y = NTU_data)) +
-  geom_point() +  # Add points to the plot
+  # geom_point() +  # Commented out this line
+  geom_point(data = combined_ADCP_data, aes(x = Sed_Con_mgL, y = NTU_data, color = "Field Samples"), size = 1) +
   geom_smooth(method = "glm", formula = y ~ x, se = TRUE, color = "blue", size = 0.5) +  # Add a smoothed line with confidence intervals
   labs(
     title = "Calibration of Suspended Sediment Concentrations (mg/L) to Turbidity Measurements (NTUs)" ,

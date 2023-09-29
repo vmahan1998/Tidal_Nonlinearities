@@ -252,7 +252,7 @@ OrgSSC_calibration_model <- lm(Org_Con_mgL ~ NTU_data, data = combined_ADCP_data
 InorgSSC_calibration_model <- lm(Inorg_Con_mgL ~ NTU_data, data = combined_ADCP_data)
 
 # Extract the coefficients
-coeff_SSC <- coefficients(calibration_model)
+coeff_SSC <- coefficients(SSC_calibration_model)
 cat("Calibration Equation (SSC = a * NTU + b): \n")
 cat("a =", coeff_SSC[2], "\n")
 cat("b =", coeff_SSC[1], "\n")

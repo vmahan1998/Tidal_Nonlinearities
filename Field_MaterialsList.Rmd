@@ -1,0 +1,44 @@
+---
+title: "Field Work Materials List"
+author: "Vanessa Mahan"
+date: "2023-09-25"
+output:
+  pdf_document: default
+  html_document: default
+---
+# Materials Needed for Field Sampling: Tidal Cycle Survey September 27th & 29th
+
+- Outerwear (Will be cold and wet)
+- Gloves 
+- Labels
+- Sharpie 2x
+- Power inverter 2x
+- Boat Batteries 2x
+- Line for Anchor Bouy
+- Anchor Bouy
+- Headlamp
+- 600 Kh ADCP GPS (pelican Box)
+- Eureka Probe
+- ipad
+- Probe reel (cord)
+- Niskin Bottle
+- Plastic Funnel
+- Sample Bottles
+- Niskin Weights
+- Rope and weight for Niskin Line
+- ADCP Field Notebook
+- Sediment Sampling Field Notebook
+- Sunscreen
+- Hat
+- Water
+- Snack/food
+- Sunglasses
+- line for trimaran
+- trimaran
+- zipties
+- electrical tape
+- rigging knife?
+- labels for samples
+- bug spray
+
+Reminders:

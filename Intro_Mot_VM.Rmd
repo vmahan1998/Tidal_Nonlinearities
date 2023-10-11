@@ -1,0 +1,31 @@
+---
+title: "Subtidal Flows in the Penobscot River, Maine"
+author: "Vanessa Mahan"
+date: "2023-10-04"
+output:
+  pdf_document: default
+  html_document: default
+  word_document:
+    citation_package: natbib
+    fig_caption: yes
+bibliography: SubtidalFlowsResearch.bib
+biblio-style: apalike
+link-citations: yes
+---
+
+## Introduction and Motivation
+
+The Penobscot River, located in Maine, is a crucial river system impacted by both tidal forces and human-induced complexities. Notably, historical mercury contamination, originating from the now-closed HoltraChem facility, has imbued the river sediment with persistent pollution, necessitating a meticulous understanding of its hydrodynamic processes [@yeager_mercury_2018]. HoltraChem, a chloride-alkaline manufacturing plant on the Penobscot River near Orrington, Maine, was in operation between 1967 and 2000 [@rudd_penobscot_2009].
+
+Within this context, the river's hydrodynamics are subject to two key influences: oscillatory flows, or tidal flows, and subtidal flows. Tidal flows, inherently oscillatory, trigger a series of effects governed by nonlinear interactions (Scott, 1994). In contrast, subtidal flows, operating over timescales beyond dominant tides, are shaped by multiple factors such as tidal nonlinearities, density variations, river discharge, and wind patterns [@valle-levinson_introduction_2022]. Subtidal flows play a pivotal role in the long-term transport of materials, including pollutants and sediment, dictating the river's ecological health [@olabarrieta_effects_2018].
+
+In traditional prismatic tidal channels with uniform geometry, weakly nonlinear conditions result in net seaward flows throughout the water column [@ianniello_tidally_1977]. However, the Penobscot River's unique characteristics, including a generally shallow riverbed with lateral depth variations, introduce complexities. Here, a laterally sheared subtidal flow pattern emerges, orchestrating the exchange of water within the estuary [@li_tidally_1997].
+
+New insights into the Penobscot River's dynamics, discovered in a recent field study, revealed a dynamic "mobile pool" of contaminated sediment, stretching across a 20-kilometer section within the estuary [@rockwell_geyer_mobile_2018]. The mobility of this sediment pool exhibits a seasonal pattern, influenced by processes linked to sediment resuspension and entrapment, which respond to changing flow patterns associated with discharge conditions. High discharge leads to downstream sediment transport, while low discharge conditions induce upstream sediment movement. This dynamic interplay between discharge conditions and subtidal flows governs seasonal shifts in net export from the Penobscot River, impacting the overall recovery dynamics of the estuary.
+
+This study delves into these complexities, employing advanced methodologies to dissect if subtidal flows in the upper Penobscot exhibit a unidirectional net export toward the sea, or if they exhibit a laterally or vertically sheared exchange flow pattern. Focusing on data collected from study sites in Bangor and Hampden, this analysis specifically targets lateral current velocities to evaluate the intricate relationship between subtidal flows and net export near the HoltraChem facility as well as analyze the interactions between tidal flows, subtidal flows, and sediment transport in the Penobscot River.
+
+Understanding the hydrodynamic processes in the Penobscot River and their relationship with mercury-contaminated sediment transport carries significant implications beyond the scope of this study. This research has the potential inform targeted environmental remediation efforts to mitigate mercury pollution in the Penobscot River as well as advance the broader field of hydrodynamics and estuarine science. By unraveling the complex relationship between subtidal flows and sediment transport dynamics, these findings may guide more effective pollution management strategies while contributing valuable knowledge to enhance the understanding of estuarine systems worldwide.
+
+
+## References {-}

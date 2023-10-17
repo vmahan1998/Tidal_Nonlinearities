@@ -310,7 +310,7 @@ combined_Bangor_data <- read.csv("/Users/RDEL1VMM/Documents/PhD Project Scoping/
 #print(combined_ADCP_data)
 
 # Fit a linear model
-SSC_calibration_model <- glm(SedCon_mgL ~ Turb_NTU, data = combined_Bangor_data)
+SSC_calibration_model_Bangor <- glm(SedCon_mgL ~ Turb_NTU, data = combined_Bangor_data)
 
 # Extract the coefficients
 coeff_SSC <- coefficients(SSC_calibration_model)
@@ -321,15 +321,44 @@ cat("b =", coeff_SSC[1], "\n")
 #create dataframe of ntu field data
 
 NTU_data <- read.csv("/Users/RDEL1VMM/Documents/PhD Project Scoping/Tidal_Nonlinearities/EurekaProbe_9_27_23_Bangor_Processed/9_18_Eureka_1_despiked.csv")
-NTU_mod_data <- as.data.frame(NTU_data)
+NTU_mod_data_Bangor <- as.data.frame(NTU_data)
 
 ## Predict Response
-NTU_mod_data$predicted_sediment_concentrations = predict(SSC_calibration_model, NTU_mod_data, type = "response")
+NTU_mod_data_Bangor$predicted_sediment_concentrations = predict(SSC_calibration_model_Bangor, NTU_mod_data_Bangor, type = "response")
 #NTU_mod_data$predicted_OrgSSC_mgL = predict(OrgSSC_calibration_model, NTU_mod_data, type = "response")
 #NTU_mod_data$predicted_InorgSSC_mgL = predict(InorgSSC_calibration_model, NTU_mod_data, type = "response")
 
 # Print the predicted values
-print(NTU_mod_data)
+print(NTU_mod_data_Bangor)
+```
+
+```{r}
+#Calibrate the NTU data to suspended sediment concentrations
+# Combine data from both ADCP locations
+combined_Hampden_data <- read.csv("/Users/RDEL1VMM/Documents/PhD Project Scoping/Tidal_Nonlinearities/EurekaProbe_9_29_23_Hampden_Processed/combined_HampdenData.csv")
+#print(combined_ADCP_data)
+
+# Fit a linear model
+SSC_calibration_model_Hampden <- glm(SedCon_mgL ~ Turb_NTU, data = combined_Bangor_data)
+
+# Extract the coefficients
+coeff_SSC <- coefficients(SSC_calibration_model)
+cat("Calibration Equation (SSC = a * NTU + b): \n")
+cat("a =", coeff_SSC[2], "\n")
+cat("b =", coeff_SSC[1], "\n")
+
+#create dataframe of ntu field data
+
+NTU_data <- read.csv("/Users/RDEL1VMM/Documents/PhD Project Scoping/Tidal_Nonlinearities/EurekaProbe_9_29_23_Hampden_Processed/9_1_Eureka_1_despiked.csv")
+NTU_mod_data_Hampden <- as.data.frame(NTU_data)
+
+## Predict Response
+NTU_mod_data_Hampden$predicted_sediment_concentrations = predict(SSC_calibration_model_Hampden, NTU_mod_data_Hampden, type = "response")
+#NTU_mod_data$predicted_OrgSSC_mgL = predict(OrgSSC_calibration_model, NTU_mod_data, type = "response")
+#NTU_mod_data$predicted_InorgSSC_mgL = predict(InorgSSC_calibration_model, NTU_mod_data, type = "response")
+
+# Print the predicted values
+print(NTU_mod_data_Hampden)
 ```
 
 ```{r}
@@ -338,9 +367,9 @@ library(ggplot2)
 
 # Create a ggplot2 plot
 plot <- ggplot(NTU_mod_data, aes(x = Turb_NTU, y = predicted_sediment_concentrations)) +
-  geom_point() +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "blue") +  # Add regression line
-  geom_line(aes(x = Turb_NTU, y = predicted_sediment_concentrations), color = "red") +  # Add predicted values
+  geom_line(NTU_mod_data, aes(x = Turb_NTU, y = predicted_sediment_concentrations), color = "green") +
+  geom_line(NTU_mod_data_Bangor, aes(x = Turb_NTU, y = predicted_sediment_concentrations), color = "blue") +
+  geom_line(NTU_mod_data_Hampden, aes(x = Turb_NTU, y = predicted_sediment_concentrations), color = "red") +# Add predicted values
   labs(title = "SSC Calibration for Bangor",
        x = "Turb_NTU",
        y = "SedCon_mgL") +
